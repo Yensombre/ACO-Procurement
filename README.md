@@ -30,7 +30,8 @@ The waste-control policy kept the same 99.7% service level while cutting expired
 | `action/ACO_PROCUREMENT_ORDER_GEN.R` | Script version of the order list and budget cap |
 | `action/ACO_PROCUREMENT_ACTION.R` | Notes on how the outputs translate into monthly procurement decisions |
 | `report/` | Short analyses for the report: which A/B items changed and why, and scenario choice |
-| `main_script/*.csv` | Model inputs and outputs (see the data note below) |
+| `main_script/ACO_FINAL_RECALCULATED.csv` | Synthetic sample input (30 medicines) so the pipeline runs out of the box |
+| `main_script/ACO_SENSITIVITY_SUMMARY.csv` | Aggregate scenario results from the hospital study (the table above) |
 
 ## Methods in brief
 
@@ -61,7 +62,9 @@ Rscript -e "shiny::runApp('../action')"
 
 ## Data note
 
-The model was built on consumption data from an operational UN field hospital. To reuse the code, supply your own facility's data in the same column format: `Medication_ID`, `Medication_Name`, `Month`, `Quantity_Consumed`, `ABC_Category`, `VEN_Category`, `Expiry_Date`, `Unit_Price_GHc` and the derived EOQ/ROP fields.
+The hospital's item-level consumption and price data are not published. The input file here is a synthetic sample of 30 common medicines with the same columns, generated for demonstration; running the pipeline on it will not reproduce the results above. The results table and chart are aggregates from the original study.
+
+To use the tools for your own facility, replace the sample with your data in the same format: `Medication_ID`, `Medication_Name`, `Month`, `Quantity_Consumed`, `ABC_Category`, `VEN_Category`, `Expiry_Date`, `Unit_Price_GHc` and the derived EOQ/ROP fields.
 
 ## Author
 
