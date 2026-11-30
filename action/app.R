@@ -1,4 +1,4 @@
-# app.R - ACO Procurement Helper (UNISFA GHANMED-4)
+# app.R - ACO Procurement Helper (Test Data)
 # Upload CURRENT_STOCK_TAKE.csv and ACO_RECOMMENDATIONS.csv to generate:
 #  - PROCUREMENT_ORDER_LIST.csv
 #  - PROCUREMENT_ORDER_LIST_BUDGETED.csv
@@ -71,7 +71,7 @@ make_budgeted <- function(order_dt, budget_ghs) {
 
 # ---- UI ----
 ui <- fluidPage(
-  titlePanel("ACO Procurement & Scenario Advisor - UNISFA GHANMED-4"),
+  titlePanel("ACO Procurement & Scenario Advisor - Test Data"),
   sidebarLayout(
     sidebarPanel(
       width = 4,
